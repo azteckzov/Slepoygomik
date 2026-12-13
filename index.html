@@ -281,21 +281,24 @@
   const card = document.getElementById('card');
   const buttons = document.querySelectorAll('.btn');
 
-  const NAMESPACE = 'slepoy-gomosek-game-tickets';
-  const KEY = 'total-buyers-v1';
-  const API_BASE = 'https://' + 'abacus.jasoncameron.dev';
+  const NAMESPACE = 'slepoy-gomosek-tickets';
+  const KEY = 'players-online';
+  const API_URL = 'https://' + 'api.counterapi.dev/v1/' + NAMESPACE + '/' + KEY;
 
   async function syncCount() {
     try {
-      const res = await fetch(`${API_BASE}/get/${NAMESPACE}/${KEY}`);
+      const res = await fetch(API_URL + '/');
+      if (!res.ok) throw new Error();
       const data = await res.json();
-      const total = typeof data.value === 'number' ? data.value : 0;
+      const total = typeof data.count === 'number' ? data.count : 0;
       countEl.textContent = total;
+      localStorage.setItem('fallback_count', total);
       if (statusBanner.style.display === 'block') {
         statusText.textContent = `Людей купили билет: ${total}`;
       }
     } catch (e) {
-      if (countEl.textContent === '...') countEl.textContent = '0';
+      const saved = Number(localStorage.getItem('fallback_count')) || 0;
+      if (countEl.textContent === '...') countEl.textContent = saved;
     }
   }
 
@@ -310,16 +313,21 @@
     buttons.forEach(b => b.disabled = true);
 
     try {
-      const res = await fetch(`${API_BASE}/hit/${NAMESPACE}/${KEY}`);
+      const res = await fetch(API_URL + '/up');
+      if (!res.ok) throw new Error();
       const data = await res.json();
-      const total = typeof data.value === 'number' ? data.value : 1;
+      const total = typeof data.count === 'number' ? data.count : 1;
 
+      localStorage.setItem('fallback_count', total);
       countEl.textContent = total;
       statusBanner.style.display = 'block';
       statusText.textContent = `Локация: ${locationName} • Людей купили билет: ${total}`;
     } catch (e) {
+      const next = (Number(countEl.textContent) || 0) + 1;
+      localStorage.setItem('fallback_count', next);
+      countEl.textContent = next;
       statusBanner.style.display = 'block';
-      statusText.textContent = 'Ошибка интернета — попробуй нажать ещё раз!';
+      statusText.textContent = `Локация: ${locationName} • Людей купили билет: ${next}`;
     } finally {
       buttons.forEach(b => b.disabled = false);
     }
