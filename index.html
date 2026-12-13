@@ -17,42 +17,34 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
     background-color: #080808;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.35)), url('%D0%9C%D0%B5%D0%BC%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B8%D0%BB%D0%B0%D1%87%20%D0%B8%20%D1%81%D0%BB%D0%B5%D0%BF%D0%B0%D1%8F%20%D0%B8%D0%B3%D1%80%D0%B0.png');
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-    background-position: center top;
-    background-attachment: fixed;
-    padding: 16px;
+    padding: 15px;
     overflow-x: hidden;
   }
-  @media (min-width: 768px) {
-    body {
-      justify-content: center;
-      background-size: contain;
-      background-position: center;
-    }
+  .header-img {
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+    margin-bottom: -18px;
+    position: relative;
+    z-index: 1;
   }
   .container {
     position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 540px;
-    margin-top: 210px;
-    background: rgba(15, 15, 15, 0.45);
-    backdrop-filter: blur(1.5px);
-    -webkit-backdrop-filter: blur(1.5px);
+    background: rgba(15, 15, 15, 0.78);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     border: 3px solid rgba(255, 255, 255, 0.75);
     border-radius: 18px;
     padding: 22px 18px;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.85);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.9);
     text-align: center;
     transition: transform 0.1s;
-  }
-  @media (min-width: 768px) {
-    .container {
-      margin-top: 0;
-    }
   }
   .shake {
     animation: cardShake 0.4s ease-in-out;
@@ -85,7 +77,7 @@
     text-transform: uppercase;
   }
   .counter-box {
-    background: rgba(0, 0, 0, 0.62);
+    background: rgba(0, 0, 0, 0.75);
     border: 2px solid rgba(255, 255, 255, 0.7);
     border-radius: 10px;
     padding: 10px 16px;
@@ -117,7 +109,7 @@
     50% { opacity: 0.25; }
   }
   .ticket {
-    background: rgba(20, 20, 20, 0.5);
+    background: rgba(25, 25, 25, 0.65);
     border: 2px dashed rgba(255, 255, 255, 0.55);
     border-radius: 12px;
     padding: 16px;
@@ -128,11 +120,11 @@
   .ticket:hover {
     transform: scale(1.015);
     border-color: #ffffff;
-    background: rgba(25, 25, 25, 0.65);
+    background: rgba(35, 35, 35, 0.8);
   }
   .ticket.bro {
     border: 2px solid rgba(255, 255, 255, 0.8);
-    background: rgba(35, 35, 35, 0.52);
+    background: rgba(40, 40, 40, 0.65);
   }
   .ticket-header {
     display: flex;
@@ -205,7 +197,7 @@
     display: none;
     margin-top: 16px;
     padding: 14px;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.85);
     border: 2px solid #ffffff;
     border-radius: 12px;
     font-family: 'Impact', sans-serif;
@@ -236,6 +228,8 @@
 </style>
 </head>
 <body>
+
+<img src="Мемный силач и слепая игра.png" alt="Мы в слепого играли" class="header-img">
 
 <div class="container" id="card">
   <div class="badge">ОФИЦИАЛЬНАЯ КАССА</div>
@@ -289,7 +283,7 @@
 
   const NAMESPACE = 'slepoy-gomosek-game-tickets';
   const KEY = 'total-buyers-v1';
-  const API_BASE = 'https://jasoncameron.dev';
+  const API_BASE = 'https://' + 'abacus.jasoncameron.dev';
 
   async function syncCount() {
     try {
