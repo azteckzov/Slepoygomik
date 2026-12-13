@@ -17,28 +17,42 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    background-color: #0a0a0a;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45)), url('Screenshot_2026-12-13-22-32-25-491_com.yandex.browser-edit.jpg');
-    background-size: cover;
-    background-position: center;
+    justify-content: flex-start;
+    background-color: #080808;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.35)), url('%D0%9C%D0%B5%D0%BC%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B8%D0%BB%D0%B0%D1%87%20%D0%B8%20%D1%81%D0%BB%D0%B5%D0%BF%D0%B0%D1%8F%20%D0%B8%D0%B3%D1%80%D0%B0.png');
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    background-position: center top;
     background-attachment: fixed;
-    padding: 20px;
+    padding: 16px;
     overflow-x: hidden;
+  }
+  @media (min-width: 768px) {
+    body {
+      justify-content: center;
+      background-size: contain;
+      background-position: center;
+    }
   }
   .container {
     position: relative;
     width: 100%;
     max-width: 540px;
-    background: rgba(15, 15, 15, 0.48);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
+    margin-top: 210px;
+    background: rgba(15, 15, 15, 0.45);
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
     border: 3px solid rgba(255, 255, 255, 0.75);
     border-radius: 18px;
-    padding: 26px 20px;
+    padding: 22px 18px;
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.85);
     text-align: center;
     transition: transform 0.1s;
+  }
+  @media (min-width: 768px) {
+    .container {
+      margin-top: 0;
+    }
   }
   .shake {
     animation: cardShake 0.4s ease-in-out;
@@ -71,7 +85,7 @@
     text-transform: uppercase;
   }
   .counter-box {
-    background: rgba(0, 0, 0, 0.58);
+    background: rgba(0, 0, 0, 0.62);
     border: 2px solid rgba(255, 255, 255, 0.7);
     border-radius: 10px;
     padding: 10px 16px;
@@ -103,8 +117,8 @@
     50% { opacity: 0.25; }
   }
   .ticket {
-    background: rgba(20, 20, 20, 0.52);
-    border: 2px dashed rgba(255, 255, 255, 0.5);
+    background: rgba(20, 20, 20, 0.5);
+    border: 2px dashed rgba(255, 255, 255, 0.55);
     border-radius: 12px;
     padding: 16px;
     margin-bottom: 14px;
@@ -118,7 +132,7 @@
   }
   .ticket.bro {
     border: 2px solid rgba(255, 255, 255, 0.8);
-    background: rgba(35, 35, 35, 0.55);
+    background: rgba(35, 35, 35, 0.52);
   }
   .ticket-header {
     display: flex;
@@ -191,7 +205,7 @@
     display: none;
     margin-top: 16px;
     padding: 14px;
-    background: rgba(0, 0, 0, 0.72);
+    background: rgba(0, 0, 0, 0.75);
     border: 2px solid #ffffff;
     border-radius: 12px;
     font-family: 'Impact', sans-serif;
@@ -231,7 +245,6 @@
     <span class="live-dot"></span>КУПИЛИ БИЛЕТ (В ИГРЕ): <span class="counter-num" id="player-count">...</span>
   </div>
 
-  <!-- Локация 1 -->
   <div class="ticket">
     <div class="ticket-header">
       <span class="role">СИГМАДЖИМ</span>
@@ -241,7 +254,6 @@
     <button class="btn" onclick="buyTicket('Сигмаджим')">КУПИТЬ БИЛЕТ</button>
   </div>
 
-  <!-- Локация 2 -->
   <div class="ticket">
     <div class="ticket-header">
       <span class="role">БАНЬКА</span>
@@ -251,7 +263,6 @@
     <button class="btn" onclick="buyTicket('Банька')">КУПИТЬ БИЛЕТ</button>
   </div>
 
-  <!-- Локация 3 -->
   <div class="ticket bro">
     <div class="ticket-header">
       <span class="role">ДЛЯ СВОИХ БРАТКОВ</span>
@@ -261,7 +272,6 @@
     <button class="btn bro-btn" onclick="buyTicket('Для своих братков')">КУПИТЬ БИЛЕТ</button>
   </div>
 
-  <!-- Надпись после покупки -->
   <div id="status-banner">
     <div class="in-game-title">В ИГРЕ!</div>
     <div class="in-game-sub" id="status-text">Всего людей купили билет: 1</div>
