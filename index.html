@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Слепой гомосек — Билеты</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    min-height: 100vh;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    color: #f4e8d1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #121016;
+    background-image: linear-gradient(rgba(12, 10, 16, 0.45), rgba(12, 10, 16, 0.65)), url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+  .container {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    background: rgba(22, 18, 28, 0.82);
+    backdrop-filter: blur(4px);
+    border: 4px solid #ff4757;
+    border-radius: 18px;
+    padding: 26px 20px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.9), inset 0 0 25px rgba(255, 71, 87, 0.25);
+    text-align: center;
+    transition: transform 0.1s;
+  }
+  .shake {
+    animation: cardShake 0.4s ease-in-out;
+  }
+  @keyframes cardShake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-4px, 2px); }
+    40% { transform: translate(4px, -2px); }
+    60% { transform: translate(-3px, -1px); }
+    80% { transform: translate(3px, 1px); }
+  }
+  .badge {
+    display: inline-block;
+    background: #ff4757;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: 36px;
+    letter-spacing: 1.5px;
+    color: #ffdd59;
+    text-shadow: 3px 3px 0 #000;
+    margin-bottom: 14px;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .counter-box {
+    background: rgba(20, 17, 26, 0.9);
+    border: 2px solid #2ed573;
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    display: inline-block;
+    font-size: 18px;
+    color: #f1f2f6;
+    letter-spacing: 0.5px;
+  }
+  .counter-num {
+    color: #2ed573;
+    font-size: 25px;
+    margin-left: 6px;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .live-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #2ed573;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 8px #2ed573;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .ticket {
+    background: rgba(35, 30, 46, 0.88);
+    border: 2px dashed #747d8c;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    text-align: left;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .ticket:hover {
+    transform: scale(1.015);
+    border-color: #ffdd59;
+  }
+  .ticket.bro {
+    border-color: #2ed573;
+    background: rgba(30, 52, 40, 0.82);
+  }
+  .ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .role {
+    font-size: 22px;
+    color: #fff;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .price-tag {
+    background: #ffdd59;
+    color: #111;
+    font-size: 13px;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  .price-tag.free {
+    background: #2ed573;
+    color: #0b1a10;
+  }
+  .desc {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    color: #ced6e0;
+    margin-bottom: 10px;
+  }
+  .btn {
+    width: 100%;
+    padding: 11px;
+    font-family: 'Impact', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.15s;
+    background: #ff4757;
+    color: #fff;
+    box-shadow: 0 4px 0 #b32430;
+  }
+  .btn.bro-btn {
+    background: #2ed573;
+    color: #0b1a10;
+    box-shadow: 0 4px 0 #1b8a48;
+  }
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #000;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  #status-banner {
+    display: none;
+    margin-top: 16px;
+    padding: 14px;
+    background: rgba(46, 213, 115, 0.25);
+    border: 2px solid #2ed573;
+    border-radius: 12px;
+    font-family: 'Impact', sans-serif;
+    letter-spacing: 1px;
+  }
+  .in-game-title {
+    font-size: 28px;
+    color: #2ed573;
+    text-shadow: 2px 2px 0 #000;
+    margin-bottom: 4px;
+  }
+  .in-game-sub {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    color: #fff;
+  }
+  .ps-note {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #3c344d;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ff6b81;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="card">
+  <div class="badge">ОФИЦИАЛЬНАЯ КАССА</div>
+  <h1>СЛЕПОЙ ГОМОСЕК</h1>
+
+  <div class="counter-box">
+    <span class="live-dot"></span>КУПИЛИ БИЛЕТ (В ИГРЕ): <span class="counter-num" id="player-count">...</span>
+  </div>
+
+  <!-- Локация 1 -->
+  <div class="ticket">
+    <div class="ticket-header">
+      <span class="role">🏋️ СИГМАДЖИМ</span>
+      <span class="price-tag">350 РУБЛЕЙ</span>
+    </div>
+    <div class="desc">Качалка для настоящих сигм (оплата не требуется, жми кнопку)</div>
+    <button class="btn" onclick="buyTicket('Сигмаджим')">КУПИТЬ БИЛЕТ</button>
+  </div>
+
+  <!-- Локация 2 -->
+  <div class="ticket">
+    <div class="ticket-header">
+      <span class="role">🧖‍♂️ БАНЬКА</span>
+      <span class="price-tag">500 РУБЛЕЙ</span>
+    </div>
+    <div class="desc">Горячая парилка с вениками (оплата не требуется, жми кнопку)</div>
+    <button class="btn" onclick="buyTicket('Банька')">КУПИТЬ БИЛЕТ</button>
+  </div>
+
+  <!-- Локация 3 -->
+  <div class="ticket bro">
+    <div class="ticket-header">
+      <span class="role">🤝 ДЛЯ СВОИХ БРАТКОВ</span>
+      <span class="price-tag free">ВСЁ БЕСПЛАТНО)</span>
+    </div>
+    <div class="desc">Любая локация по братскому тарифу за 0 рублей</div>
+    <button class="btn bro-btn" onclick="buyTicket('Для своих братков')">КУПИТЬ БИЛЕТ</button>
+  </div>
+
+  <!-- Надпись после покупки -->
+  <div id="status-banner">
+    <div class="in-game-title">🎮 В ИГРЕ!</div>
+    <div class="in-game-sub" id="status-text">Всего людей купили билет: 1</div>
+  </div>
+
+  <div class="ps-note">P.S. Не забывайте обходить Эпштейна!!!!!</div>
+</div>
+
+<script>
+  const countEl = document.getElementById('player-count');
+  const statusBanner = document.getElementById('status-banner');
+  const statusText = document.getElementById('status-text');
+  const card = document.getElementById('card');
+  const buttons = document.querySelectorAll('.btn');
+
+  const NAMESPACE = 'slepoy-gomosek-game-tickets';
+  const KEY = 'total-buyers-v1';
+  const API_BASE = 'https://jasoncameron.dev';
+
+  async function syncCount() {
+    try {
+      const res = await fetch(`${API_BASE}/get/${NAMESPACE}/${KEY}`);
+      const data = await res.json();
+      const total = typeof data.value === 'number' ? data.value : 0;
+      countEl.textContent = total;
+      if (statusBanner.style.display === 'block') {
+        statusText.textContent = `Людей купили билет: ${total}`;
+      }
+    } catch (e) {
+      if (countEl.textContent === '...') countEl.textContent = '0';
+    }
+  }
+
+  syncCount();
+  setInterval(syncCount, 4000);
+
+  async function buyTicket(locationName) {
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+
+    buttons.forEach(b => b.disabled = true);
+
+    try {
+      const res = await fetch(`${API_BASE}/hit/${NAMESPACE}/${KEY}`);
+      const data = await res.json();
+      const total = typeof data.value === 'number' ? data.value : 1;
+
+      countEl.textContent = total;
+      statusBanner.style.display = 'block';
+      statusText.textContent = `Локация: ${locationName} • Людей купили билет: ${total}`;
+    } catch (e) {
+      statusBanner.style.display = 'block';
+      statusText.textContent = 'Ошибка интернета — попробуй нажать ещё раз!';
+    } finally {
+      buttons.forEach(b => b.disabled = false);
+    }
+  }
+</script>
+
+</body>
+  </html>
+  
