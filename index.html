@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -13,13 +13,13 @@
   body {
     min-height: 100vh;
     font-family: 'Impact', 'Arial Black', sans-serif;
-    color: #f4e8d1;
+    color: #ffffff;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: #121016;
-    background-image: linear-gradient(rgba(12, 10, 16, 0.45), rgba(12, 10, 16, 0.65)), url('bg.jpg');
+    background-color: #0a0a0a;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45)), url('Screenshot_2026-12-13-22-32-25-491_com.yandex.browser-edit.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -30,12 +30,13 @@
     position: relative;
     width: 100%;
     max-width: 540px;
-    background: rgba(22, 18, 28, 0.82);
-    backdrop-filter: blur(4px);
-    border: 4px solid #ff4757;
+    background: rgba(15, 15, 15, 0.48);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border: 3px solid rgba(255, 255, 255, 0.75);
     border-radius: 18px;
     padding: 26px 20px;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.9), inset 0 0 25px rgba(255, 71, 87, 0.25);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.85);
     text-align: center;
     transition: transform 0.1s;
   }
@@ -51,8 +52,8 @@
   }
   .badge {
     display: inline-block;
-    background: #ff4757;
-    color: #fff;
+    background: rgba(255, 255, 255, 0.9);
+    color: #000000;
     font-size: 13px;
     letter-spacing: 1.5px;
     padding: 4px 12px;
@@ -63,59 +64,61 @@
   h1 {
     font-size: 36px;
     letter-spacing: 1.5px;
-    color: #ffdd59;
-    text-shadow: 3px 3px 0 #000;
+    color: #ffffff;
+    text-shadow: 3px 3px 0 #000000, -1px -1px 0 #000000;
     margin-bottom: 14px;
     line-height: 1.1;
     text-transform: uppercase;
   }
   .counter-box {
-    background: rgba(20, 17, 26, 0.9);
-    border: 2px solid #2ed573;
+    background: rgba(0, 0, 0, 0.58);
+    border: 2px solid rgba(255, 255, 255, 0.7);
     border-radius: 10px;
     padding: 10px 16px;
     margin-bottom: 18px;
     display: inline-block;
     font-size: 18px;
-    color: #f1f2f6;
+    color: #e5e5e5;
     letter-spacing: 0.5px;
+    text-shadow: 1px 1px 0 #000;
   }
   .counter-num {
-    color: #2ed573;
-    font-size: 25px;
+    color: #ffffff;
+    font-size: 26px;
     margin-left: 6px;
-    text-shadow: 2px 2px 0 #000;
+    text-shadow: 2px 2px 0 #000000;
   }
   .live-dot {
     display: inline-block;
     width: 10px;
     height: 10px;
-    background: #2ed573;
+    background: #ffffff;
     border-radius: 50%;
     margin-right: 7px;
-    box-shadow: 0 0 8px #2ed573;
+    box-shadow: 0 0 8px #ffffff;
     animation: pulse 1.5s infinite;
   }
   @keyframes pulse {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
+    50% { opacity: 0.25; }
   }
   .ticket {
-    background: rgba(35, 30, 46, 0.88);
-    border: 2px dashed #747d8c;
+    background: rgba(20, 20, 20, 0.52);
+    border: 2px dashed rgba(255, 255, 255, 0.5);
     border-radius: 12px;
     padding: 16px;
     margin-bottom: 14px;
     text-align: left;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
   }
   .ticket:hover {
     transform: scale(1.015);
-    border-color: #ffdd59;
+    border-color: #ffffff;
+    background: rgba(25, 25, 25, 0.65);
   }
   .ticket.bro {
-    border-color: #2ed573;
-    background: rgba(30, 52, 40, 0.82);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    background: rgba(35, 35, 35, 0.55);
   }
   .ticket-header {
     display: flex;
@@ -126,12 +129,12 @@
   }
   .role {
     font-size: 22px;
-    color: #fff;
-    text-shadow: 2px 2px 0 #000;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #000000;
   }
   .price-tag {
-    background: #ffdd59;
-    color: #111;
+    background: rgba(255, 255, 255, 0.88);
+    color: #000000;
     font-size: 13px;
     padding: 4px 9px;
     border-radius: 5px;
@@ -140,13 +143,14 @@
     white-space: nowrap;
   }
   .price-tag.free {
-    background: #2ed573;
-    color: #0b1a10;
+    background: #ffffff;
+    color: #000000;
   }
   .desc {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 14px;
-    color: #ced6e0;
+    color: #f0f0f0;
+    text-shadow: 1px 1px 2px #000000;
     margin-bottom: 10px;
   }
   .btn {
@@ -155,57 +159,65 @@
     font-family: 'Impact', sans-serif;
     font-size: 18px;
     letter-spacing: 1px;
-    border: none;
+    border: 2px solid #ffffff;
     border-radius: 8px;
     cursor: pointer;
     transition: 0.15s;
-    background: #ff4757;
-    color: #fff;
-    box-shadow: 0 4px 0 #b32430;
+    background: rgba(255, 255, 255, 0.85);
+    color: #000000;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.8);
+  }
+  .btn:hover {
+    background: #ffffff;
   }
   .btn.bro-btn {
-    background: #2ed573;
-    color: #0b1a10;
-    box-shadow: 0 4px 0 #1b8a48;
+    background: rgba(0, 0, 0, 0.72);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 0 #000000;
+  }
+  .btn.bro-btn:hover {
+    background: rgba(30, 30, 30, 0.9);
   }
   .btn:active {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 #000;
+    box-shadow: 0 1px 0 #000000;
   }
   .btn:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: wait;
   }
   #status-banner {
     display: none;
     margin-top: 16px;
     padding: 14px;
-    background: rgba(46, 213, 115, 0.25);
-    border: 2px solid #2ed573;
+    background: rgba(0, 0, 0, 0.72);
+    border: 2px solid #ffffff;
     border-radius: 12px;
     font-family: 'Impact', sans-serif;
     letter-spacing: 1px;
   }
   .in-game-title {
     font-size: 28px;
-    color: #2ed573;
-    text-shadow: 2px 2px 0 #000;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #000000;
     margin-bottom: 4px;
   }
   .in-game-sub {
     font-family: Arial, sans-serif;
     font-size: 15px;
     font-weight: bold;
-    color: #fff;
+    color: #e5e5e5;
   }
   .ps-note {
     margin-top: 18px;
     padding-top: 12px;
-    border-top: 1px solid #3c344d;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 14px;
     font-weight: bold;
-    color: #ff6b81;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px #000000;
   }
 </style>
 </head>
@@ -222,7 +234,7 @@
   <!-- Локация 1 -->
   <div class="ticket">
     <div class="ticket-header">
-      <span class="role">🏋️ СИГМАДЖИМ</span>
+      <span class="role">СИГМАДЖИМ</span>
       <span class="price-tag">350 РУБЛЕЙ</span>
     </div>
     <div class="desc">Качалка для настоящих сигм (оплата не требуется, жми кнопку)</div>
@@ -232,7 +244,7 @@
   <!-- Локация 2 -->
   <div class="ticket">
     <div class="ticket-header">
-      <span class="role">🧖‍♂️ БАНЬКА</span>
+      <span class="role">БАНЬКА</span>
       <span class="price-tag">500 РУБЛЕЙ</span>
     </div>
     <div class="desc">Горячая парилка с вениками (оплата не требуется, жми кнопку)</div>
@@ -242,7 +254,7 @@
   <!-- Локация 3 -->
   <div class="ticket bro">
     <div class="ticket-header">
-      <span class="role">🤝 ДЛЯ СВОИХ БРАТКОВ</span>
+      <span class="role">ДЛЯ СВОИХ БРАТКОВ</span>
       <span class="price-tag free">ВСЁ БЕСПЛАТНО)</span>
     </div>
     <div class="desc">Любая локация по братскому тарифу за 0 рублей</div>
@@ -251,7 +263,7 @@
 
   <!-- Надпись после покупки -->
   <div id="status-banner">
-    <div class="in-game-title">🎮 В ИГРЕ!</div>
+    <div class="in-game-title">В ИГРЕ!</div>
     <div class="in-game-sub" id="status-text">Всего людей купили билет: 1</div>
   </div>
 
@@ -311,5 +323,4 @@
 </script>
 
 </body>
-  </html>
-  
+</html>
